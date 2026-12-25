@@ -55,3 +55,9 @@
   .jazz .actions {gap:1rem;font-size:.95rem}
   .jazz section {padding:2.75rem 0}
 }
+
+.jazz .performance-player { width:min(100%, 380px);margin:0 auto 1rem;background:#14100c }
+.jazz .performance-player iframe { display:block;width:100%;height:clamp(380px, 64svh, 650px);border:0 }
+.jazz .preview a { color:var(--ink);font-size:.94rem;padding:.75rem 0 }
+.jazz .preview a:hover { color:var(--accent) }
+.jazz .preview span { flex-basis:100% }

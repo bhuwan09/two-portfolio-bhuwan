@@ -2,6 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { performances, musicalJourney } from './data/musician'
 import './Jazz.css'
 
+const recordings: Record<string, { platform: string, url: string, player: string }> = {
+  'Autumn Leaves': { platform: 'TikTok', url: 'https://www.tiktok.com/@bhuwantamang08/video/7690055402481782024?lang=en', player: 'https://www.tiktok.com/player/v1/7690055402481782024?autoplay=1&muted=0&controls=1' },
+  'Take Five': { platform: 'TikTok', url: 'https://www.tiktok.com/@bhuwantamang08/video/7697409501430828296?lang=en', player: 'https://www.tiktok.com/player/v1/7697409501430828296?autoplay=1&muted=0&controls=1' },
+  'Oleo': { platform: 'Instagram', url: 'https://www.instagram.com/p/DB5YDOliqfc/', player: 'https://www.instagram.com/p/DB5YDOliqfc/embed/' },
+}
+
 const colours = ['#d4a574','#f5ebe0','#c9a227','#a89078']
 const numbers = ['A1','A2','B1','B2']
 
@@ -42,7 +48,10 @@ export default function Jazz({ instagram }: { instagram:string }) {
   const [error, setError] = useState(false)
   const audio = useRef<AudioContext | null>(null)
   const track = performances[index]
+  const recording = recordings[track.venue]
+  const [opened, setOpened] = useState(false)
   function stop() {
+    setOpened(false)
     const ctx = audio.current
     audio.current = null
     if (ctx) void ctx.close()
@@ -90,19 +99,28 @@ export default function Jazz({ instagram }: { instagram:string }) {
         <div className="actions"><a href="#work">Explore the set ↓</a><a href={instagram}>Instagram ↗</a></div>
       </div>
       <div className="deck" role="group" aria-label="Performance sleeves">
-        <div className="wax">
+        {recording && opened ? <div className="performance-player">
+          <iframe key={recording.url} title={track.venue + ' on ' + recording.platform}
+            src={recording.player} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+        </div> : <div className="wax">
           <div className={playing?'disc spinning':'disc'} aria-hidden="true"><b style={{background:colours[index]}}>{numbers[index]}</b></div>
           <Sleeve key={index} index={index}/>
-        </div>
+        </div>}
         <div className="controls">
           <button aria-label="Previous performance" onClick={()=>choose(index-1)}>←</button>
           <strong aria-live="polite">{numbers[index]} · {track.venue}</strong>
           <button aria-label="Next performance" onClick={()=>choose(index+1)}>→</button>
         </div>
         <p className="story" aria-live="polite">{track.description}</p>
-        <div className="preview"><button onClick={play}>{playing?'■ Stop':'▶ Play chord sketch'}</button>
+        {recording ? <div className="preview">
+          <button aria-expanded={opened} onClick={() => setOpened(!opened)}>
+            {opened ? 'Close player' : '▶ Play performance'}
+          </button>
+          <a href={recording.url} target="_blank" rel="noopener noreferrer">Open on {recording.platform} ↗</a>
+          {opened && <span>Press play or unmute in the player. If it doesn’t load, open the original post.</span>}
+        </div> : <div className="preview"><button onClick={play}>{playing?'■ Stop':'▶ Play chord sketch'}</button>
           <span>{error?'Audio unavailable in this browser':'8s · Synthesised study, not a live recording'}</span>
-        </div>
+        </div>}
       </div>
     </div>
     <section id="work">
