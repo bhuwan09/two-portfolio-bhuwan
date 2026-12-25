@@ -1,0 +1,57 @@
+.music.music {
+  --paper:#0a0806; --ink:#f5ebe0; --accent:#d4a574; --rule:rgba(212,165,116,.25);
+  background:radial-gradient(ellipse at 73% 17%,#241b12,transparent 34%),var(--paper);
+}
+.jazz .stage { display:grid; grid-template-columns: .94fr 1.06fr; align-items:center; gap:6%; padding:clamp(3rem,6vw,7rem) 0; border-bottom:1px solid var(--rule) }
+.jazz h1 em { color:var(--accent) }
+.jazz .bio p { font-size:clamp(1rem,1.3vw,1.25rem); max-width:38ch }
+.jazz .actions,.jazz .preview,.jazz .controls { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem }
+.jazz .actions { margin-top:2rem }
+.jazz .actions a:first-child { background:var(--accent);color:var(--paper);padding:.85rem 1.4rem;border-radius:2rem;font-weight:500 }
+.jazz .actions a:first-child:hover { background:var(--ink) }
+.jazz .deck { min-width:0; max-width:640px; width:100%; margin:auto }
+.jazz .wax { position:relative; margin:1rem 2% 7% }
+.jazz .sleeve { display:block;width:100%;background:#14100c;box-shadow:0 9px 22px #0007 }
+.jazz .wax .sleeve { position:relative; width:68%; transform:rotate(-5deg); box-shadow:0 12px 32px #000b, inset 2px 1px #fff5 }
+.jazz .disc {
+  position:absolute;right:0;top:2%;width:66%;aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle,#0000 0 2px,#ffffff1f 2.5px,#0008 3.5px),
+    conic-gradient(#090909,#46403b 13%,#090909 22%,#171511 47%,#474039 60%,#080808 73%,#151412);
+  border:4px solid #080706;box-shadow:0 0 0 1px #494035,0 16px 30px #0009; display:grid;place-items:center
+}
+.jazz .disc b { width:35%;aspect-ratio:1;border-radius:50%;color:#14100c;position:relative;text-align:center;padding-top:5%;font:600 clamp(.65rem,1vw,1rem) Georgia,serif }
+.jazz .disc b:after { content:'';position:absolute;inset:46%;background:#14100c;border-radius:50% }
+.jazz button { cursor:pointer;font:inherit;background:none;border:none;color:inherit;padding:0 }
+.jazz button:focus-visible { outline:2px solid var(--accent);outline-offset:5px }
+.jazz .controls { justify-content:space-between;gap:.25rem;border-top:1px solid var(--rule);padding-top:1rem }
+.jazz .controls strong { font:italic clamp(1.15rem,2vw,2rem) Georgia,serif }
+.jazz .controls button { width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;font-size:1.35rem }
+.jazz .controls button:hover { background:var(--accent);color:var(--paper) }
+.jazz .story { margin:1rem 0;min-height:3.3em;max-width:55ch }
+.jazz .preview { gap:.6rem 1rem;color:#a89078;font-size:.8rem }
+.jazz .preview button { color:var(--accent);font-size:.95rem;border-bottom:1px solid currentColor;min-height:44px }
+.jazz section { padding:4rem 0;border-bottom:1px solid var(--rule) }
+.jazz section:last-child { border:0 }
+.jazz h2 { padding:.25em 0 .7em }
+.jazz .crate { display:grid;grid-template-columns:repeat(4,1fr);gap:2rem 2.6% }
+.jazz .crate button { text-align:left }
+.jazz .crate span { display:block;margin:1rem 0 .25rem;font:clamp(1.2rem,2vw,2rem) Georgia,serif }
+.jazz .crate button[aria-pressed=true] .sleeve { outline:1px solid var(--accent);outline-offset:5px }
+.jazz .follow { display:inline-block;margin-top:2rem;color:var(--accent);overflow-wrap:anywhere }
+@media(prefers-reduced-motion:no-preference) {
+  .jazz .spinning { animation:turnRecord 2.4s linear infinite }
+  @keyframes turnRecord { to { transform:rotate(360deg) } }
+  .jazz .wax .sleeve { animation:dropSleeve .4s ease-out }
+  @keyframes dropSleeve { from { transform:translate(-5%,3%) rotate(-9deg);opacity:.6 } }
+  .jazz .crate .sleeve {transition:transform .3s}
+  .jazz .crate button:hover .sleeve { transform:translateY(-8px) rotate(-2deg) }
+}
+@media(max-width:850px) {
+  .jazz .stage { grid-template-columns:1fr;gap:3rem;padding:2rem 0 }
+  .jazz .crate { grid-template-columns:repeat(2,1fr);column-gap:6% }
+  .jazz .crate small {font-size:.63rem;letter-spacing:.06em}
+  .jazz .bio h1 { font-size:clamp(4rem,15vw,7rem) }
+  .jazz .deck { margin-left:0 }
+  .jazz .actions {gap:1rem;font-size:.95rem}
+  .jazz section {padding:2.75rem 0}
+}

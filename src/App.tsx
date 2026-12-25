@@ -1,3 +1,4 @@
+import Jazz from './Jazz'
 import { projects, skills, certifications } from './data/engineer'
 import { performances, musicalJourney } from './data/musician'
 
@@ -75,7 +76,7 @@ export default function App() {
           <a aria-current={music ? 'page' : undefined} href={musicUrl}>Music</a>
         </nav>
       </header>
-      <main>
+      {music ? <Jazz instagram={socials[0][1]} /> : <main>
         <div className="hero">
           <div className="intro">
             <small>{home ? 'London, UK' : music ? 'Jazz guitarist & educator' : 'Software engineer'}</small>
@@ -88,7 +89,7 @@ export default function App() {
           <Print />
         </div>
         {!home && <Work />}
-      </main>
+      </main>}
       <footer>
         <small>© {new Date().getFullYear()} Bhuwan Tamang</small>
         {home ? <span>London / Kathmandu</span> : music ? socials.map(([name,url])=><a href={url} key={url}>{name} <Arrow /></a>) :
