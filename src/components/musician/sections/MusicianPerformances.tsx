@@ -6,7 +6,7 @@ export function MusicianPerformances() {
   return (
     <section id="performances">
       <ScrollReveal>
-        <p className="section-label">Live & Recorded</p>
+        <p className="section-label">From my repertoire</p>
         <h2 className="section-title">Performances</h2>
       </ScrollReveal>
       <div className="performances-grid">
@@ -19,7 +19,7 @@ export function MusicianPerformances() {
             >
               <span className="perf-type">{perf.type}</span>
               <h3>{perf.venue}</h3>
-              <time>{perf.date}</time>
+              {perf.date && <span>{perf.date}</span>}
               <p>{perf.description}</p>
             </motion.article>
           </ScrollReveal>

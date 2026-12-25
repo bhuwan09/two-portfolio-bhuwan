@@ -26,7 +26,7 @@ export function PersonalityGateway({ exiting }: Props) {
           transition={{ delay: 0.3 }}
           className="gateway__eyebrow"
         >
-          One Person · Two Extraordinary Worlds
+          Bhuwan Tamang · London
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
@@ -58,7 +58,7 @@ export function PersonalityGateway({ exiting }: Props) {
             <span className="gateway__emoji">💻</span>
             <h2>The Engineer</h2>
             <p className="gateway__tagline">
-              Build Systems. Solve Problems. Create the Future.
+              Java, data analytics and machine learning.
             </p>
             <div className="gateway__terminal">
               <span className="prompt">$</span> enter --mode engineer
@@ -93,7 +93,7 @@ export function PersonalityGateway({ exiting }: Props) {
             <span className="gateway__emoji">🎸</span>
             <h2>The Musician</h2>
             <p className="gateway__tagline gateway__tagline--serif">
-              Feel Rhythm. Express Emotion. Live Through Music.
+              Jazz guitar, bass and music education.
             </p>
             <SoundWaves count={16} />
             <span className="gateway__cta gateway__cta--warm">

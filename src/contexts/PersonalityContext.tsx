@@ -19,8 +19,11 @@ interface PersonalityContextValue {
 const PersonalityContext = createContext<PersonalityContextValue | null>(null)
 
 export function PersonalityProvider({ children }: { children: ReactNode }) {
-  const [personality, setPersonality] = useState<Personality>(null)
-  const [phase, setPhase] = useState<TransitionPhase>('idle')
+  const mode = new URLSearchParams(window.location.search).get('mode')
+  const [personality, setPersonality] = useState<Personality>(
+    mode === 'engineer' || mode === 'musician' ? mode : null
+  )
+  const [phase, setPhase] = useState<TransitionPhase>(personality ? 'active' : 'idle')
 
   const selectPersonality = useCallback((p: 'engineer' | 'musician') => {
     setPhase('entering')

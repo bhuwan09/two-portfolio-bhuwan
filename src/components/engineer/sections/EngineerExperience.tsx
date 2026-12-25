@@ -7,7 +7,7 @@ export function EngineerExperience() {
     <section id="experience">
       <ScrollReveal>
         <p className="section-label">// experience</p>
-        <h2 className="section-title">Career timeline</h2>
+        <h2 className="section-title">Research and development</h2>
       </ScrollReveal>
       <div className="timeline">
         {experience.map((job, i) => (

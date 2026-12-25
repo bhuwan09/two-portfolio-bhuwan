@@ -6,8 +6,8 @@ const LINKS = [
   { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
   { href: '#experience', label: 'Experience' },
-  { href: '#certifications', label: 'Certs' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#certifications', label: 'Education' },
+  { href: '#contact', label: 'GitHub' },
 ]
 
 export function EngineerNav() {

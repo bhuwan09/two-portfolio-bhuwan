@@ -20,20 +20,19 @@ export function MusicianHero() {
         className="musician-hero__content"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2.3, duration: 1 }}
+        transition={{ delay: 0.3, duration: 1 }}
       >
         <p className="section-label">Jazz Guitarist</p>
         <h1>
-          Where <em>rhythm</em> meets <em>soul</em>
+          Bhuwan <em>Tamang</em>
         </h1>
         <p className="musician-hero__sub">
-          Improvisation, harmony, and the timeless language of jazz — expressed
-          through six strings and infinite feeling.
+          I play jazz guitar and bass. Teaching music in Kathmandu shaped how I listen, improvise and play with others.
         </p>
         <SoundWaves count={32} />
         <div className="musician-hero__actions">
-          <a href="#audio" className="btn-warm" data-cursor="hover">
-            Listen
+          <a href="#journey" className="btn-warm" data-cursor="hover">
+            My journey
           </a>
           <a href="#performances" className="btn-outline-warm" data-cursor="hover">
             Performances

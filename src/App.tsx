@@ -12,6 +12,12 @@ function AppContent() {
   const { personality, phase } = usePersonality()
 
   useEffect(() => {
+    const url = new URL(window.location.href)
+    if (personality) url.searchParams.set('mode', personality)
+    else url.searchParams.delete('mode')
+    url.hash = ''
+    window.history.replaceState(null, '', url)
+    window.scrollTo(0, 0)
     const body = document.body
     body.classList.remove('personality-gateway', 'personality-engineer', 'personality-musician')
     if (!personality) {

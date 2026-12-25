@@ -6,33 +6,21 @@ export function EngineerAbout() {
     <section id="about">
       <ScrollReveal>
         <p className="section-label">// about</p>
-        <h2 className="section-title">Engineering with precision</h2>
+        <h2 className="section-title">How I work</h2>
       </ScrollReveal>
       <ScrollReveal delay={0.1}>
         <motion.div className="about-grid">
           <motion.div className="about-card glass">
-            <h3>Problem Solver</h3>
-            <p>
-              I transform complex business challenges into elegant technical solutions.
-              From architecture to deployment, every line of code serves a purpose.
-            </p>
+            <h3>Backend engineering</h3><p>I like tracing a request from the API to the SQL query that answers it.</p>
           </motion.div>
           <motion.div
             className="about-card glass about-card--accent"
             whileHover={{ scale: 1.02 }}
           >
-            <h3>System Thinker</h3>
-            <p>
-              Designing for scale, resilience, and maintainability. Microservices,
-              event-driven architectures, and cloud-native patterns are my playground.
-            </p>
+            <h3>Data analytics</h3><p>In telecom research, I asked what happens when the customers we need to identify are a small minority.</p>
           </motion.div>
           <div className="about-card glass">
-            <h3>Continuous Learner</h3>
-            <p>
-              The tech landscape evolves daily. I stay ahead through open source,
-              certifications, and building side projects that push boundaries.
-            </p>
+            <h3>Teaching</h3><p>Teaching guitar taught me to break a difficult idea into small steps and listen for where someone gets stuck.</p>
           </div>
         </motion.div>
       </ScrollReveal>

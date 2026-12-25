@@ -6,8 +6,8 @@ export function EngineerCertifications() {
   return (
     <section id="certifications">
       <ScrollReveal>
-        <p className="section-label">// certifications</p>
-        <h2 className="section-title">Credentials</h2>
+        <p className="section-label">// studies</p>
+        <h2 className="section-title">Education</h2>
       </ScrollReveal>
       <motion.div className="certs-grid">
         {certifications.map((cert, i) => (

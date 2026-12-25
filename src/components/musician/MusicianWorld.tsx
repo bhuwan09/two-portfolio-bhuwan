@@ -4,11 +4,7 @@ import { MusicianNav } from './MusicianNav'
 import { MusicianHero } from './sections/MusicianHero'
 import { MusicianJourney } from './sections/MusicianJourney'
 import { MusicianPerformances } from './sections/MusicianPerformances'
-import { MusicianAudio } from './sections/MusicianAudio'
-import { MusicianGallery } from './sections/MusicianGallery'
-import { MusicianInspirations } from './sections/MusicianInspirations'
 import { MusicianCollaborations } from './sections/MusicianCollaborations'
-import { MusicianContact } from './sections/MusicianContact'
 
 export function MusicianWorld() {
   return (
@@ -17,7 +13,7 @@ export function MusicianWorld() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, delay: 1.8 }}
+      transition={{ duration: 0.6, delay: 0 }}
     >
       <AmbientGrid variant="musician" />
       <div className="musician-vignette" aria-hidden />
@@ -26,11 +22,8 @@ export function MusicianWorld() {
         <MusicianHero />
         <MusicianJourney />
         <MusicianPerformances />
-        <MusicianAudio />
-        <MusicianGallery />
-        <MusicianInspirations />
         <MusicianCollaborations />
-        <MusicianContact />
+        <footer style={{padding:"3rem 2rem 8rem", textAlign:"center"}}>© {new Date().getFullYear()} Bhuwan Tamang</footer>
       </main>
       <style>{`
         .world--musician {

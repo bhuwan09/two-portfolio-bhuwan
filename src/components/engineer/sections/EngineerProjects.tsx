@@ -48,11 +48,7 @@ export function EngineerProjects() {
                   <a href={project.github} data-cursor="hover">
                     GitHub ↗
                   </a>
-                  {project.live && (
-                    <a href={project.live} data-cursor="hover">
-                      Live Demo ↗
-                    </a>
-                  )}
+                  
                 </div>
               </motion.div>
             </motion.article>

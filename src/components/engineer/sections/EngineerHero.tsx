@@ -31,16 +31,16 @@ export function EngineerHero() {
             <motion.span
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 2.4, staggerChildren: 0.1 }}
+              transition={{ delay: 0.4, staggerChildren: 0.1 }}
             >
               {`const engineer = {
-  name: "Your Name",
+  name: "Bhuwan Tamang",
   role: "Software Engineer",
   passion: ["systems", "AI", "craft"],
-  status: "building the future"
+  status: "London, UK"
 };
 
-engineer.ship();`}
+console.log(engineer.name);`}
             </motion.span>
           </pre>
         </div>
@@ -50,23 +50,21 @@ engineer.ship();`}
         className="engineer-hero__text"
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 2.3, duration: 0.8 }}
+        transition={{ delay: 0.3, duration: 0.8 }}
       >
         <p className="section-label">Software Engineer</p>
         <h1>
-          I architect <span className="gradient-text">scalable systems</span> and
-          craft intelligent software.
+          Bhuwan <span className="gradient-text">Tamang</span>
         </h1>
         <p className="engineer-hero__sub">
-          Full-stack engineer specializing in distributed systems, AI integration,
-          and premium user experiences.
+          I build Java services and study how machine learning models make decisions.
         </p>
         <motion.div className="engineer-hero__actions">
           <a href="#projects" className="btn btn--primary" data-cursor="hover">
             View Projects
           </a>
           <a href="#contact" className="btn btn--ghost" data-cursor="hover">
-            Get in Touch
+            GitHub
           </a>
         </motion.div>
       </motion.div>

@@ -4,10 +4,7 @@ import { useEffect, useState } from 'react'
 const LINKS = [
   { href: '#journey', label: 'Journey' },
   { href: '#performances', label: 'Performances' },
-  { href: '#audio', label: 'Audio' },
-  { href: '#gallery', label: 'Gallery' },
-  { href: '#inspirations', label: 'Inspirations' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#collaborations', label: 'Collaborations' },
 ]
 
 export function MusicianNav() {
